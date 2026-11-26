@@ -1,0 +1,9 @@
+CIE239 Fa26 Project.pdf
+work/
+*.bak
+*.mti
+
+# To add a file just copy and paste its name with the extension -> example.ex
+# To add a folder copy and paste its name with a traling slahs -> example/
+# Do NOT add an extension -> *.ex
+# ADD YOUR FILES AFTER THIS LINE
