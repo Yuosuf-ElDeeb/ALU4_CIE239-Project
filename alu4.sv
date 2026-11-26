@@ -5,11 +5,12 @@
 // NOTE3: Please wirte a comment for any complicated or unclear code you write.
 // NOTE4: Make sure to understand the whole code and testbench as
 //        discussions will be carried and graded individually.
+`timescale 1ns/1ps
 module alu4 (input  logic [3:0] A, B, OpCode,
              output logic [3:0] Result,
              output logic Z, V, C, N);
   always_comb
-    case (OpCode)
+    unique case (OpCode)
       4'b0000: begin
         // AND
       end
@@ -58,4 +59,4 @@ module alu4 (input  logic [3:0] A, B, OpCode,
       end
     endcase
   end
-end module
+endmodule
