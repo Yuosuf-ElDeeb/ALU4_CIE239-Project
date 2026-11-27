@@ -9,41 +9,66 @@
 module alu4 (input  logic [3:0] A, B, OpCode,
              output logic [3:0] Result,
              output logic Z, V, C, N);
-  
-  logic [3:0] X, Y, answer;
-  logic c1, c2;
+  // DO NOT USE THESE VARIABLES
+  logic [3:0] rca_A, rca_B, rca_R;
+  logic rca_cin, rca_cout;
+  // If you need extra variables for your task create new ones,
+  // these are reserved for the ADD SUB INC_A NEG_A multiplixer
+  rca4 RCA (.a(rca_A), .b(rca_B), .cin(rca_cin), .s(rca_R), .cout(rca_cout));
   
   always_comb begin
-    unique case (OpCode)
-      4'b0000: begin
-        // AND
+    case (OpCode)
+      4'b0000: begin // AND
         Result = A & B;
         Z = (Result == 4'b0000)? 1:0;
-        N = Result[3];
-        C = 0;
         V = 0;
+        C = 0;
+        N = Result[3];
       end
-      4'b0001: begin
-        // OR
+      
+      4'b0001: begin // OR
+        Result = A | B;
+        Z = (Result == 4'b0000)? 1:0;
+        V = 0;
+        C = 0;
+        N = Result[3];
       end
-      4'b0010: begin
-        // XOR
+      
+      4'b0010: begin // XOR
       end
-      4'b0011: begin
-        // NOT A
+      4'b0011: begin // NOT A
       end
-      4'b0100: begin
-        // ADD
+      
+      4'b01xx: begin // ADD SUB INC_A NEG_A
+        case (OpCode)
+          4'bxx00: begin // ADD
+            rca_A = A;
+            rca_B = B;
+            rca_cin = 0;
+          end
+          4'bxx01: begin // SUB
+            rca_A = A;
+            rca_B = ~B;
+            rca_cin = 1;
+          end
+          4'bxx10: begin // INC_A
+            rca_A = A;
+            rca_B = 4'b0000;
+            rca_cin = 1;
+          end
+          4'bxx11: begin // NEG_A
+            rca_A = ~A;
+            rca_B = 4'b0000;
+            rca_cin = 1;
+          end
+        endcase
+        Result = rca_R;
+        Z = (Result == 4'b0000);
+        V = (rca_A[3] == rca_B[3]) & (rca_A[3] == Result[3]);
+        C = rca_cout;
+        N = Result[3];
       end
-      4'b0101: begin
-        // SUB
-      end
-      4'b0110: begin
-        // INC A
-      end
-      4'b0111: begin
-        // NEG A
-      end
+      
       4'b1000: begin
         // LSL
         Result = A << 1;
@@ -52,6 +77,7 @@ module alu4 (input  logic [3:0] A, B, OpCode,
         C = 0;
         V = 0;
       end
+      
       4'b1001: begin
         // LSR
         Result = A >> 1;
@@ -60,6 +86,7 @@ module alu4 (input  logic [3:0] A, B, OpCode,
         C = A[3];
         V = 0;
       end
+      
       4'b1010: begin
         // ASR
       end
@@ -68,10 +95,12 @@ module alu4 (input  logic [3:0] A, B, OpCode,
       end
       4'b1100: begin
         // EQ
+        
       end
       4'b1101: begin
         // GT (A > B)?
       end
+      
       default: begin
         Result = 4'b0000;
         {Z, V, C, N} = 4'b0000;
