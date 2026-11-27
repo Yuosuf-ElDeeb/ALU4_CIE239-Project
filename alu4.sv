@@ -9,10 +9,19 @@
 module alu4 (input  logic [3:0] A, B, OpCode,
              output logic [3:0] Result,
              output logic Z, V, C, N);
-  always_comb
+  
+  logic [3:0] X, Y, answer;
+  logic c1, c2;
+  
+  always_comb begin
     unique case (OpCode)
       4'b0000: begin
         // AND
+        Result = A & B;
+        Z = (Result == 4'b0000)? 1:0;
+        N = Result[3];
+        C = 0;
+        V = 0;
       end
       4'b0001: begin
         // OR
@@ -37,9 +46,19 @@ module alu4 (input  logic [3:0] A, B, OpCode,
       end
       4'b1000: begin
         // LSL
+        Result = A << 1;
+        Z = (Result == 4'b0000)? 1:0;
+        N = Result[3];
+        C = 0;
+        V = 0;
       end
       4'b1001: begin
         // LSR
+        Result = A >> 1;
+        Z = (Result == 4'b0000)? 1:0;
+        N = Result[3];
+        C = A[3];
+        V = 0;
       end
       4'b1010: begin
         // ASR
