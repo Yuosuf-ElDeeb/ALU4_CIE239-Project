@@ -70,7 +70,7 @@ module alu4 (input  logic [3:0] A, B, OpCode,
         endcase
         Result = rca_R;
         Z = (Result == 4'b0000);
-        V = (rca_A[3] == rca_B[3]) & (rca_A[3] == Result[3]);
+        V = (rca_A[3] == rca_B[3]) & (rca_A[3] != Result[3]);
         C = rca_cout;
         N = Result[3];
       end
