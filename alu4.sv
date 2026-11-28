@@ -36,7 +36,13 @@ module alu4 (input  logic [3:0] A, B, OpCode,
       
       4'b0010: begin // XOR
       end
+      
       4'b0011: begin // NOT A
+        Result = ~A;
+        Z = (Result == 4'b0000) ? 1 : 0;
+        N = Result[3];
+        C = 0;
+        V = 0;
       end
       
       4'b01xx: begin // ADD SUB INC_A NEG_A
@@ -87,18 +93,25 @@ module alu4 (input  logic [3:0] A, B, OpCode,
         V = 0;
       end
       
-      4'b1010: begin
-        // ASR
+      4'b1010: begin // ASR
       end
-      4'b1011: begin
-        // ROL
+      4'b1011: begin // ROL
       end
-      4'b1100: begin
-        // EQ
-        
+      
+      4'b1100: begin // EQ
+        Result = (A == B) ? 1 : 0;
+        Z = (Result == 4'b0000) ? 1 : 0;
+        N = 0;
+        C = 0;
+        V = 0;
       end
-      4'b1101: begin
-        // GT (A > B)?
+      
+      4'b1101: begin // GT (A > B)?
+		    Result = (A > B) ? 1 : 0;
+        Z = (Result == 4'b0000) ? 1 : 0;
+        N = 0;
+        C = 0;
+        V = 0;
       end
       
       default: begin
