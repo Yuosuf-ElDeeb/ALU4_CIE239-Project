@@ -37,7 +37,7 @@ module alu4 (input  logic [3:0] A, B, OpCode,
       4'b0010: begin // XOR
       end
       
-      4'b0011: begin // NOT A
+      4'b0011: begin // NOT_A
         Result = ~A;
         Z = (Result == 4'b0000) ? 1 : 0;
         N = Result[3];
@@ -75,8 +75,7 @@ module alu4 (input  logic [3:0] A, B, OpCode,
         N = Result[3];
       end
       
-      4'b1000: begin
-        // LSL
+      4'b1000: begin // LSL
         Result = A << 1;
         Z = (Result == 4'b0000)? 1:0;
         N = Result[3];
@@ -84,8 +83,7 @@ module alu4 (input  logic [3:0] A, B, OpCode,
         V = 0;
       end
       
-      4'b1001: begin
-        // LSR
+      4'b1001: begin // LSR
         Result = A >> 1;
         Z = (Result == 4'b0000)? 1:0;
         N = Result[3];
@@ -113,7 +111,6 @@ module alu4 (input  logic [3:0] A, B, OpCode,
         C = 0;
         V = 0;
       end
-      
       default: begin
         Result = 4'b0000;
         {Z, V, C, N} = 4'b0000;

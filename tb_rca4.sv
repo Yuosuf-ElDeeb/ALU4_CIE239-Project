@@ -27,7 +27,7 @@ module tb_rca4;
           #10;
           
           if ({cout, s} != expected) begin
-            $display("FAILED TEST No. %d", count);
+            $display("FAILED TEST No. %0d", count);
             $display("INPUTS  : a=%b, b=%b, cin=%cin", a, b, cin);
             $display("OUTPUTS : s=%b, cout=%b", s, cout);
             $display("EXPECTED: s=%b, cout=%b", expected[3:0], expected[4]);
