@@ -9,6 +9,7 @@ module tb_rca4;
   logic [4:0] expected;
   
   int count;
+  int errors;
   
   rca4 DUT (.a(a), .b(b), .cin(cin), .s(s), .cout(cout));
   
@@ -23,20 +24,20 @@ module tb_rca4;
           b = j;
           cin = k;
           
-          expected = a + b;
+          expected = a + b + k;
           #10;
           
           if ({cout, s} != expected) begin
+            errors++;
             $display("FAILED TEST No. %0d", count);
-            $display("INPUTS  : a=%b, b=%b, cin=%cin", a, b, cin);
+            $display("INPUTS  : a=%b, b=%b, cin=%b", a, b, cin);
             $display("OUTPUTS : s=%b, cout=%b", s, cout);
             $display("EXPECTED: s=%b, cout=%b", expected[3:0], expected[4]);
           end
-          count++;
         end
       end
     end
-    $display("Testing completed. Total tests: %0d", count);
-    $finish;
+    $display("Testing completed with %0d Errors. Total tests: %0d", errors, count);
+    // $finish;
   end
 endmodule
