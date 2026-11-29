@@ -26,18 +26,39 @@ module tb_alu4;
             4'b0000: begin // AND
             end
             4'b0001: begin // OR
+              exp_R = a | b;
+              exp_Z = (exp_R == 0);
+              exp_V = 0;
+              exp_C = 0;
+              exp_N = exp_R[3];
             end
             4'b0010: begin // XOR
             end
             4'b0011: begin // NOT_A
             end
             4'b0100: begin // ADD
+              {exp_C, exp_R} = a + b;
+              exp_Z = (exp_R == 0);
+              exp_V = (a[3] == b[3]) & (exp_R[3] != a[3]);
+              exp_N = exp_R[3];
             end
             4'b0101: begin // SUB
+              {exp_C, exp_R} = a - b;
+              exp_Z = (exp_R == 0);
+              exp_V = (a[3] != b[3]) & (exp_R[3] != a[3]);
+              exp_N = exp_R[3];
             end
             4'b0110: begin // INC_A
+              {exp_C, exp_R} = a + 1;
+              exp_Z = (exp_R == 0);
+              exp_V = (a == 4'b0111);
+              exp_N = exp_R[3];
             end
             4'b0111: begin // NEG_A
+              {exp_C, exp_R} = 0 - a;
+              exp_Z = (exp_R == 0);
+              exp_V = (a == 4'b1000);
+              exp_N = exp_R[3];
             end
             4'b1000: begin // LSL
             end
@@ -57,7 +78,7 @@ module tb_alu4;
             end
           endcase
           
-          #10;
+          #20;
           
           if (Result != exp_R || exp_Z != Z || exp_V != V || exp_C != C || exp_N != N) begin
             $display("FAILED TEST No. %0d @ OpCode %0d", count, OpCode);
