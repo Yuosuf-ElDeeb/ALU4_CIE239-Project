@@ -33,6 +33,12 @@ module tb_alu4;
               exp_N = exp_R[3];
             end
             4'b0010: begin // XOR
+              exp_R = a ^ b;
+              exp_Z = (exp_R == 0);
+              exp_V = 0;
+              exp_C = 0;
+              exp_N = exp_R[3];
+            end
             end
             4'b0011: begin // NOT_A
             end
@@ -65,8 +71,18 @@ module tb_alu4;
             4'b1001: begin // LSR
             end
             4'b1010: begin // ASR
+              exp_R = {a[3], a[3:1]};
+              exp_Z = (exp_R == 0);
+              exp_V = 0;
+              exp_C = 0;
+              exp_N = exp_R[3];
             end
             4'b1011: begin // ROL
+              exp_R = {a[2:0], a[3]};
+              exp_Z = (exp_R == 0);
+              exp_V = 0;
+              exp_C = 0;
+              exp_N = exp_R[3];
             end
             4'b1100: begin // EQ
             end
