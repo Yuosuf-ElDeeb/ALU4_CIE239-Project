@@ -40,7 +40,7 @@ module alu4 (input  logic [3:0] A, B, OpCode,
         V = 0;
         C = 0;
         N = Result[3];
-	  end
+	    end
       
       4'b0011: begin // NOT_A
         Result = ~A;
@@ -50,24 +50,24 @@ module alu4 (input  logic [3:0] A, B, OpCode,
         V = 0;
       end
       
-      4'b01xx: begin // ADD SUB INC_A NEG_A
-        case (OpCode)
-          4'bxx00: begin // ADD
+      4'b0100, 4'b0101, 4'b0110, 4'b0111: begin // ADD SUB INC_A NEG_A
+        case (OpCode[1:0])
+          2'b00: begin // ADD
             rca_A = A;
             rca_B = B;
             rca_cin = 0;
           end
-          4'bxx01: begin // SUB
+          2'b01: begin // SUB
             rca_A = A;
             rca_B = ~B;
             rca_cin = 1;
           end
-          4'bxx10: begin // INC_A
+          2'b10: begin // INC_A
             rca_A = A;
             rca_B = 4'b0000;
             rca_cin = 1;
           end
-          4'bxx11: begin // NEG_A
+          2'b11: begin // NEG_A
             rca_A = ~A;
             rca_B = 4'b0000;
             rca_cin = 1;
@@ -97,14 +97,15 @@ module alu4 (input  logic [3:0] A, B, OpCode,
       end
       
       4'b1010: begin // ASR
-		Result = {A[3], A[3:1]};
+		    Result = {A[3], A[3:1]};
         Z = (Result == 4'b0000) ? 1 : 0;
         V = 0;
         C = 0;
         N = Result[3];
       end
+      
       4'b1011: begin // ROL
-		Result = {A[2:0], A[3]};
+		    Result = {A[2:0], A[3]};
         Z = (Result == 4'b0000) ? 1 : 0;
         V = 0;
         C = 0;
