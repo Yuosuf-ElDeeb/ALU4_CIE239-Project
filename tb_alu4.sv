@@ -113,6 +113,5 @@ module tb_alu4;
       end
     end
     $display("Testing completed with %0d errors. Total tests: %0d", errors, count);
-    // $finish;
   end
 endmodule

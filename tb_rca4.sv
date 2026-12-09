@@ -15,6 +15,7 @@ module tb_rca4;
   
   initial begin
     count = 0;
+    errors = 0;
     for (int i = 0; i < 16; i++) begin
       for (int j = 0; j < 16; j++) begin
         for (int k = 0; k < 2; k++) begin
@@ -24,7 +25,7 @@ module tb_rca4;
           b = j;
           cin = k;
           
-          expected = a + b + k;
+          expected = a + b + cin;
           #10;
           
           if ({cout, s} != expected) begin
@@ -38,6 +39,5 @@ module tb_rca4;
       end
     end
     $display("Testing completed with %0d Errors. Total tests: %0d", errors, count);
-    // $finish;
   end
 endmodule
