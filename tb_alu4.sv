@@ -41,6 +41,11 @@ module tb_alu4;
             end
             
             4'b0011: begin // NOT_A
+				exp_R = ~a[3:0];
+				exp_Z = (exp_R ==0);
+				exp_V = 0;
+				exp_C = 0;
+				exp_N = exp_R[3];
             end
             
             4'b0100: begin // ADD
@@ -89,8 +94,19 @@ module tb_alu4;
             end
             
             4'b1100: begin // EQ
+				exp_R = (a == b);
+				exp_Z = (exp_R == 0);
+            exp_V = 0;
+            exp_C = 0;
+            exp_N = 0;
+				
             end
             4'b1101: begin // GT (A > B)?
+				exp_R = (a > b);
+				exp_Z = (exp_R == 0);
+            exp_V = 0;
+            exp_C = 0;
+            exp_N = 0;
             end
             default: begin
               exp_R = 4'b0000;
@@ -101,7 +117,7 @@ module tb_alu4;
           #20;
           
           if ((Result != exp_R || exp_Z != Z || exp_V != V || exp_C != C || exp_N != N)
-              && (OpCode inside {1, 2, [4:7], 10, 11, 14, 15})) begin
+              && (OpCode inside {1, 2, 3, [4:7], 10, 11, 12, 13, 14, 15})) begin
             $display("FAILED TEST No. %0d @ OpCode %0d (%b)", count, OpCode, OpCode);
             $display("INPUTS  : A=%b, B=%b, OpCode=%b", A, B, OpCode);
             $display("OUTPUTS : Result=%b, Z=%b, V=%b, C=%b, N=%b", Result, Z, V, C, N);
