@@ -101,7 +101,7 @@ module tb_alu4;
           #20;
           
           if ((Result != exp_R || exp_Z != Z || exp_V != V || exp_C != C || exp_N != N)
-              && (OpCode inside {1, 2, [4:7], 10, 11, 14, 15})) begin
+
             $display("FAILED TEST No. %0d @ OpCode %0d (%b)", count, OpCode, OpCode);
             $display("INPUTS  : A=%b, B=%b, OpCode=%b", A, B, OpCode);
             $display("OUTPUTS : Result=%b, Z=%b, V=%b, C=%b, N=%b", Result, Z, V, C, N);
