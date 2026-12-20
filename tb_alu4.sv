@@ -24,6 +24,11 @@ module tb_alu4;
           
           case (OpCode)
             4'b0000: begin // AND
+              exp_R = a & b;
+              exp_Z = (exp_R == 0);
+              exp_V = 0;
+              exp_C = 0;
+              exp_N = exp_R[3];
             end
             
             4'b0001: begin // OR
@@ -79,8 +84,18 @@ module tb_alu4;
             end
             
             4'b1000: begin // LSL
+              {exp_C, exp_R} = a << 1;
+              exp_Z = (exp_R == 0);
+              exp_V = 0;
+              exp_N = exp_R[3];
             end
+            
             4'b1001: begin // LSR
+              exp_R = a >> 1;
+              exp_Z = (exp_R == 0);
+              exp_V = 0;
+              exp_C = 0;
+              exp_N = exp_R[3];
             end
             
             4'b1010: begin // ASR
@@ -119,15 +134,13 @@ module tb_alu4;
             end
           endcase
           
-          #20;
-          
           if (Result != exp_R || exp_Z != Z || exp_V != V || exp_C != C || exp_N != N) begin
             $display("FAILED TEST No. %0d @ OpCode %0d (%b)", count, OpCode, OpCode);
             $display("INPUTS  : A=%b, B=%b, OpCode=%b", A, B, OpCode);
             $display("OUTPUTS : Result=%b, Z=%b, V=%b, C=%b, N=%b", Result, Z, V, C, N);
             $display("EXPECTED: Result=%b, Z=%b, V=%b, C=%b, N=%b\n\n", exp_R, exp_Z, exp_V, exp_C, exp_N);
             errors++;
-            #5;
+            #10;
           end
         end
       end
